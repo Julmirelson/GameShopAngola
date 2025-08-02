@@ -1,255 +1,428 @@
-// GameShop Angola - Advanced Interactive Features
-// Author: GameShop Development Team
-// Version: 2.0
-
+// GameShop Angola - Interactive Experience
 class GameShopInteractive {
     constructor() {
-        this.cart = [];
-        this.userXP = 1247;
-        this.isAudioEnabled = false;
-        this.isDarkTheme = true;
         this.particles = [];
         this.contactParticles = [];
-        this.mousePos = { x: 0, y: 0 };
-        this.cursorTrail = [];
-        
+        this.cursorTrails = [];
+        this.cart = [];
+        this.userXP = 1247;
+        this.currentTheme = 'dark';
+        this.audioEnabled = false;
+        this.secretClicks = 0;
+        this.konamiCode = [];
+        this.konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+        this.secretModeActive = false;
+        this.gamepadConnected = false;
+        this.catalogo = [
+            // Consoles
+            {
+                id: 1,
+                name: 'PlayStation 5',
+                price: 599999,
+                category: 'console',
+                image: 'ps5.jpg',
+                description: 'Console de última geração da Sony com tecnologia de ponta',
+                rating: 5,
+                stock: 15,
+                brand: 'Sony',
+                availability: 'Em Stock'
+            },
+            {
+                id: 2,
+                name: 'Xbox Series X',
+                price: 549999,
+                oldPrice: 599999,
+                category: 'console',
+                image: 'xbox-series-x.jpg',
+                description: 'Console mais poderoso da Microsoft com 12 TeraFLOPS',
+                rating: 5,
+                stock: 12,
+                brand: 'Microsoft',
+                availability: 'Promoção'
+            },
+            {
+                id: 3,
+                name: 'Xbox Series S',
+                price: 399999,
+                category: 'console',
+                image: 'xbox-series-s.jpg',
+                description: 'Console digital compacto e acessível para nova geração',
+                rating: 4,
+                stock: 20,
+                brand: 'Microsoft',
+                availability: 'Em Stock'
+            },
+            {
+                id: 4,
+                name: 'Nintendo Switch OLED',
+                price: 449999,
+                category: 'console',
+                image: 'nintendo-switch.jpg',
+                description: 'Console híbrido portátil com tela OLED melhorada',
+                rating: 5,
+                stock: 8,
+                brand: 'Nintendo',
+                availability: 'Limitado'
+            },
+            // Jogos PlayStation
+            {
+                id: 5,
+                name: 'FIFA 23',
+                price: 89999,
+                category: 'games',
+                image: 'fifa23.jpg',
+                description: 'O melhor jogo de futebol com equipas angolanas',
+                rating: 4,
+                stock: 50,
+                platform: 'PlayStation 5',
+                availability: 'Digital/Físico'
+            },
+            {
+                id: 6,
+                name: 'God of War Ragnarök',
+                price: 109999,
+                category: 'games',
+                image: 'gow-ragnarok.jpg',
+                description: 'Épica continuação da saga nórdica de Kratos',
+                rating: 5,
+                stock: 25,
+                platform: 'PlayStation 5',
+                availability: 'Em Stock'
+            },
+            {
+                id: 7,
+                name: 'Spider-Man: Miles Morales',
+                price: 79999,
+                category: 'games',
+                image: 'spiderman-miles.jpg',
+                description: 'Aventura do novo Homem-Aranha em Nova York',
+                rating: 5,
+                stock: 30,
+                platform: 'PlayStation 5',
+                availability: 'Em Stock'
+            },
+            {
+                id: 8,
+                name: 'Call of Duty: Modern Warfare III',
+                price: 119999,
+                category: 'games',
+                image: 'cod-mw3.jpg',
+                description: 'O FPS mais popular com campanha e multiplayer',
+                rating: 4,
+                stock: 40,
+                platform: 'Multi-plataforma',
+                availability: 'Novo!'
+            },
+            // Acessórios
+            {
+                id: 9,
+                name: 'DualSense Controller',
+                price: 89999,
+                category: 'accessories',
+                image: 'dualsense.jpg',
+                description: 'Comando sem fios para PlayStation 5 com feedback háptico',
+                rating: 5,
+                stock: 35,
+                brand: 'Sony',
+                availability: 'Em Stock'
+            },
+            {
+                id: 10,
+                name: 'Xbox Wireless Controller',
+                price: 79999,
+                category: 'accessories',
+                image: 'xbox-controller.jpg',
+                description: 'Comando oficial Xbox Series X|S com baixa latência',
+                rating: 5,
+                stock: 28,
+                brand: 'Microsoft',
+                availability: 'Em Stock'
+            },
+            {
+                id: 11,
+                name: 'Headset Gaming SteelSeries',
+                price: 149999,
+                category: 'accessories',
+                image: 'steelseries-headset.jpg',
+                description: 'Headset profissional com som surround 7.1',
+                rating: 4,
+                stock: 15,
+                brand: 'SteelSeries',
+                availability: 'Em Stock'
+            },
+            {
+                id: 12,
+                name: 'Teclado Gaming Razer',
+                price: 199999,
+                category: 'pc',
+                image: 'razer-keyboard.jpg',
+                description: 'Teclado mecânico RGB com switches Cherry MX',
+                rating: 5,
+                stock: 12,
+                brand: 'Razer',
+                availability: 'Em Stock'
+            },
+            // Mais produtos PC Gaming
+            {
+                id: 13,
+                name: 'RTX 4070 Graphics Card',
+                price: 799999,
+                category: 'pc',
+                image: 'rtx4070.jpg',
+                description: 'Placa gráfica de última geração para gaming 4K',
+                rating: 5,
+                stock: 5,
+                brand: 'NVIDIA',
+                availability: 'Limitado'
+            },
+            {
+                id: 14,
+                name: 'Monitor Gaming 27" 144Hz',
+                price: 399999,
+                category: 'pc',
+                image: 'gaming-monitor.jpg',
+                description: 'Monitor gaming QHD com taxa de atualização de 144Hz',
+                rating: 4,
+                stock: 18,
+                brand: 'ASUS',
+                availability: 'Em Stock'
+            },
+            {
+                id: 15,
+                name: 'Cadeira Gamer RGB',
+                price: 299999,
+                category: 'accessories',
+                image: 'gaming-chair.jpg',
+                description: 'Cadeira ergonômica com iluminação RGB e massagem',
+                rating: 4,
+                stock: 10,
+                brand: 'DXRacer',
+                availability: 'Em Stock'
+            }
+        ];
+
         this.init();
     }
 
     init() {
         this.setupEventListeners();
         this.initCustomCursor();
-        this.initParticleSystem();
+        this.initParticles();
+        this.initContactParticles();
         this.initTypewriter();
-        this.initScrollAnimations();
+        this.initScrollReveal();
         this.initNavigation();
         this.initCatalog();
         this.initCart();
         this.initThemeToggle();
         this.initAudioControls();
-        this.initContactCanvas();
         this.initTimeline();
         this.initTeamCards();
+        this.initContactForm();
         this.initParallax();
         this.initLoadingScreen();
         this.initGamepadSupport();
         this.initEasterEggs();
+        this.loadCartFromStorage();
+        this.updateUserXP();
     }
 
     setupEventListeners() {
-        window.addEventListener('load', () => this.handleLoad());
-        window.addEventListener('scroll', () => this.handleScroll());
         window.addEventListener('resize', () => this.handleResize());
+        window.addEventListener('scroll', () => this.handleScroll());
         window.addEventListener('mousemove', (e) => this.handleMouseMove(e));
         window.addEventListener('click', (e) => this.handleClick(e));
-        document.addEventListener('keydown', (e) => this.handleKeyDown(e));
+        window.addEventListener('keydown', (e) => this.handleKeyDown(e));
+        window.addEventListener('gamepadconnected', (e) => this.handleGamepadConnect(e));
+        
+        // Intersection Observer for scroll animations
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal-text').forEach(el => {
+            this.observer.observe(el);
+        });
     }
 
-    // Custom Cursor System
     initCustomCursor() {
-        this.cursor = document.querySelector('.custom-cursor');
-        this.cursorTrailElement = document.querySelector('.cursor-trail');
-        
-        if (!this.cursor) return;
+        const cursor = document.querySelector('.custom-cursor');
+        const trails = [];
 
-        // Hide default cursor and show custom
-        document.body.style.cursor = 'none';
-        
-        // Trail effect
-        setInterval(() => {
-            if (this.cursorTrail.length > 0) {
-                const trail = this.cursorTrail.shift();
-                this.createTrailParticle(trail.x, trail.y);
+        document.addEventListener('mousemove', (e) => {
+            // Update main cursor
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            // Create trail
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = e.clientX + 'px';
+            trail.style.top = e.clientY + 'px';
+            document.body.appendChild(trail);
+
+            trails.push(trail);
+
+            // Remove old trails
+            if (trails.length > 10) {
+                const oldTrail = trails.shift();
+                oldTrail.remove();
             }
-        }, 50);
-    }
 
-    handleMouseMove(e) {
-        this.mousePos = { x: e.clientX, y: e.clientY };
-        
-        if (this.cursor) {
-            this.cursor.style.left = e.clientX + 'px';
-            this.cursor.style.top = e.clientY + 'px';
-            
-            // Add to trail
-            this.cursorTrail.push({ x: e.clientX, y: e.clientY });
-            if (this.cursorTrail.length > 5) {
-                this.cursorTrail.shift();
-            }
-        }
-
-        // Parallax effect for floating elements
-        this.updateParallax(e);
-    }
-
-    handleClick(e) {
-        if (this.cursor) {
-            this.cursor.classList.add('active');
+            // Fade out trails
             setTimeout(() => {
-                this.cursor.classList.remove('active');
-            }, 300);
-        }
+                trail.style.opacity = '0';
+                setTimeout(() => trail.remove(), 200);
+            }, 50);
+        });
 
-        // Create click ripple effect
-        this.createRippleEffect(e.clientX, e.clientY);
-        
-        // Audio feedback
-        this.playClickSound();
+        // Hover effects
+        document.querySelectorAll('button, a, .card-3d').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                cursor.style.borderColor = '#00FF00';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.borderColor = '#00CFFF';
+            });
+        });
     }
 
-    createTrailParticle(x, y) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.left = x + 'px';
-        particle.style.top = y + 'px';
-        particle.style.width = '4px';
-        particle.style.height = '4px';
-        particle.style.background = 'var(--electric-blue)';
-        particle.style.borderRadius = '50%';
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '9998';
-        particle.style.opacity = '0.8';
-        particle.style.transition = 'all 0.5s ease';
-        
-        document.body.appendChild(particle);
-        
-        setTimeout(() => {
-            particle.style.opacity = '0';
-            particle.style.transform = 'scale(0)';
-        }, 100);
-        
-        setTimeout(() => {
-            document.body.removeChild(particle);
-        }, 600);
-    }
+    initParticles() {
+        const canvas = document.getElementById('particleCanvas');
+        if (!canvas) return;
 
-    createRippleEffect(x, y) {
-        const ripple = document.createElement('div');
-        ripple.style.position = 'fixed';
-        ripple.style.left = (x - 25) + 'px';
-        ripple.style.top = (y - 25) + 'px';
-        ripple.style.width = '50px';
-        ripple.style.height = '50px';
-        ripple.style.border = '2px solid var(--neon-green)';
-        ripple.style.borderRadius = '50%';
-        ripple.style.pointerEvents = 'none';
-        ripple.style.zIndex = '9999';
-        ripple.style.animation = 'rippleExpand 0.6s ease-out forwards';
-        
-        document.body.appendChild(ripple);
-        
-        setTimeout(() => {
-            document.body.removeChild(ripple);
-        }, 600);
-    }
+        const ctx = canvas.getContext('2d');
+        this.resizeCanvas(canvas);
 
-    // Particle Systems
-    initParticleSystem() {
-        this.particleCanvas = document.getElementById('particleCanvas');
-        if (!this.particleCanvas) return;
-        
-        this.particleCtx = this.particleCanvas.getContext('2d');
-        this.resizeParticleCanvas();
-        this.createParticles();
-        this.animateParticles();
-    }
-
-    resizeParticleCanvas() {
-        if (!this.particleCanvas) return;
-        
-        this.particleCanvas.width = window.innerWidth;
-        this.particleCanvas.height = window.innerHeight;
-    }
-
-    createParticles() {
-        const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 15000);
-        
-        for (let i = 0; i < particleCount; i++) {
+        // Create particles
+        for (let i = 0; i < 100; i++) {
             this.particles.push({
-                x: Math.random() * this.particleCanvas.width,
-                y: Math.random() * this.particleCanvas.height,
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
                 vx: (Math.random() - 0.5) * 0.5,
                 vy: (Math.random() - 0.5) * 0.5,
                 size: Math.random() * 2 + 1,
-                opacity: Math.random() * 0.5 + 0.2,
-                color: Math.random() > 0.5 ? '#00CFFF' : '#00FF00'
+                color: Math.random() > 0.5 ? '#00CFFF' : '#00FF00',
+                life: Math.random() * 100
             });
         }
+
+        this.animateParticles(canvas, ctx);
     }
 
-    animateParticles() {
-        if (!this.particleCtx) return;
-        
-        this.particleCtx.clearRect(0, 0, this.particleCanvas.width, this.particleCanvas.height);
-        
+    initContactParticles() {
+        const canvas = document.getElementById('contactCanvas');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        this.resizeCanvas(canvas);
+
+        // Create contact particles
+        for (let i = 0; i < 80; i++) {
+            this.contactParticles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: (Math.random() - 0.5) * 0.3,
+                size: Math.random() * 1.5 + 0.5,
+                color: '#9D00FF',
+                alpha: Math.random() * 0.5 + 0.3
+            });
+        }
+
+        this.animateContactParticles(canvas, ctx);
+    }
+
+    animateParticles(canvas, ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
         this.particles.forEach((particle, index) => {
             // Update position
             particle.x += particle.vx;
             particle.y += particle.vy;
-            
-            // Wrap around edges
-            if (particle.x < 0) particle.x = this.particleCanvas.width;
-            if (particle.x > this.particleCanvas.width) particle.x = 0;
-            if (particle.y < 0) particle.y = this.particleCanvas.height;
-            if (particle.y > this.particleCanvas.height) particle.y = 0;
-            
-            // Mouse interaction
-            const dx = this.mousePos.x - particle.x;
-            const dy = this.mousePos.y - particle.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            
-            if (distance < 100) {
-                particle.vx += dx * 0.0001;
-                particle.vy += dy * 0.0001;
-            }
-            
+            particle.life += 0.5;
+
+            // Bounce off edges
+            if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+            if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+
             // Draw particle
-            this.particleCtx.globalAlpha = particle.opacity;
-            this.particleCtx.fillStyle = particle.color;
-            this.particleCtx.beginPath();
-            this.particleCtx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-            this.particleCtx.fill();
-            
-            // Draw connections
+            ctx.save();
+            ctx.globalAlpha = Math.sin(particle.life * 0.02) * 0.5 + 0.5;
+            ctx.fillStyle = particle.color;
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Connect nearby particles
             this.particles.forEach((otherParticle, otherIndex) => {
                 if (index !== otherIndex) {
-                    const dx2 = particle.x - otherParticle.x;
-                    const dy2 = particle.y - otherParticle.y;
-                    const distance2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-                    
-                    if (distance2 < 100) {
-                        this.particleCtx.globalAlpha = (100 - distance2) / 100 * 0.2;
-                        this.particleCtx.strokeStyle = particle.color;
-                        this.particleCtx.lineWidth = 0.5;
-                        this.particleCtx.beginPath();
-                        this.particleCtx.moveTo(particle.x, particle.y);
-                        this.particleCtx.lineTo(otherParticle.x, otherParticle.y);
-                        this.particleCtx.stroke();
+                    const distance = Math.sqrt(
+                        Math.pow(particle.x - otherParticle.x, 2) +
+                        Math.pow(particle.y - otherParticle.y, 2)
+                    );
+
+                    if (distance < 100) {
+                        ctx.save();
+                        ctx.globalAlpha = (100 - distance) / 100 * 0.2;
+                        ctx.strokeStyle = '#00CFFF';
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particle.x, particle.y);
+                        ctx.lineTo(otherParticle.x, otherParticle.y);
+                        ctx.stroke();
+                        ctx.restore();
                     }
                 }
             });
         });
-        
-        requestAnimationFrame(() => this.animateParticles());
+
+        requestAnimationFrame(() => this.animateParticles(canvas, ctx));
     }
 
-    // Typewriter Effect
+    animateContactParticles(canvas, ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        this.contactParticles.forEach(particle => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+            if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+
+            ctx.save();
+            ctx.globalAlpha = particle.alpha;
+            ctx.fillStyle = particle.color;
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        });
+
+        requestAnimationFrame(() => this.animateContactParticles(canvas, ctx));
+    }
+
     initTypewriter() {
-        const typewriterElement = document.getElementById('typewriter');
-        if (!typewriterElement) return;
-        
         const texts = [
             'Level Up Your Fun!',
-            'Conecte-se ao Mundo Gamer!',
-            'Experiência Premium!',
-            'Gaming Revolution!'
+            'GameShop Angola te conecta!',
+            'Consoles, Jogos & Mais!',
+            'Entrega em todo Angola!',
+            'A tua loja gamer oficial!'
         ];
-        
         let textIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
-        
-        const typeText = () => {
+        const typewriterElement = document.getElementById('typewriter');
+
+        const type = () => {
             const currentText = texts[textIndex];
             
             if (isDeleting) {
@@ -259,302 +432,241 @@ class GameShopInteractive {
                 typewriterElement.textContent = currentText.substring(0, charIndex + 1);
                 charIndex++;
             }
-            
-            // Adjust typing speed
+
             let typeSpeed = isDeleting ? 50 : 100;
-            
+
             if (!isDeleting && charIndex === currentText.length) {
-                typeSpeed = 2000; // Pause at end
+                typeSpeed = 2000;
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 textIndex = (textIndex + 1) % texts.length;
-                typeSpeed = 500; // Pause before next text
+                typeSpeed = 500;
             }
-            
-            setTimeout(typeText, typeSpeed);
+
+            setTimeout(type, typeSpeed);
         };
-        
-        typeText();
-    }
 
-    // Scroll Animations
-    initScrollAnimations() {
-        this.observeElements();
-        this.initScrollIndicator();
-    }
-
-    observeElements() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    
-                    // Special animations for different elements
-                    if (entry.target.classList.contains('timeline-item')) {
-                        this.animateTimelineItem(entry.target);
-                    }
-                    
-                    if (entry.target.classList.contains('featured-card')) {
-                        this.animateCard(entry.target);
-                    }
-                }
-            });
-        }, { threshold: 0.1 });
-
-        // Observe all reveal elements
-        document.querySelectorAll('.reveal-text, .timeline-item, .featured-card').forEach(el => {
-            observer.observe(el);
-        });
-    }
-
-    animateTimelineItem(item) {
-        item.style.animation = 'slideInFromLeft 0.8s ease forwards';
-        
-        if (item.querySelector(':nth-child(even)')) {
-            item.style.animation = 'slideInFromRight 0.8s ease forwards';
+        if (typewriterElement) {
+            type();
         }
     }
 
-    animateCard(card) {
-        const delay = Array.from(card.parentNode.children).indexOf(card) * 0.2;
-        card.style.animationDelay = delay + 's';
-        card.classList.add('zoom-in');
-    }
-
-    initScrollIndicator() {
-        const scrollIndicator = document.querySelector('.scroll-indicator');
-        if (!scrollIndicator) return;
+    initScrollReveal() {
+        const revealElements = document.querySelectorAll('.reveal-text');
         
-        scrollIndicator.addEventListener('click', () => {
-            document.querySelector('#featured').scrollIntoView({
-                behavior: 'smooth'
+        const reveal = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
             });
-        });
+        };
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
     }
 
-    // Navigation
     initNavigation() {
-        const navbar = document.querySelector('.navbar');
-        const navLinks = document.querySelectorAll('.nav-link');
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('.nav-menu');
-        
-        // Scroll effect on navbar
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger?.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            this.playClickSound();
         });
-        
-        // Smooth scrolling for navigation links
+
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = link.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                
-                if (targetSection) {
-                    targetSection.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+                const target = link.getAttribute('href');
+                if (target.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(target)?.scrollIntoView({
+                        behavior: 'smooth'
                     });
-                }
-                
-                // Update active link
-                navLinks.forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                
-                // Close mobile menu if open
-                if (navMenu.classList.contains('active')) {
                     navMenu.classList.remove('active');
-                    hamburger.classList.remove('active');
+                    this.playClickSound();
                 }
             });
         });
-        
-        // Mobile menu toggle
-        if (hamburger && navMenu) {
-            hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('active');
-                navMenu.classList.toggle('active');
+
+        // Smooth scroll for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
             });
-        }
+        });
     }
 
-    // Catalog System
     initCatalog() {
-        this.products = [
-            {
-                id: 1,
-                name: 'Cyberpunk 2077',
-                price: 59999,
-                category: 'games',
-                rating: 4.5,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DeWJlcnB1bmsgMjA3NzwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMENGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K'
-            },
-            {
-                id: 2,
-                name: 'PlayStation 5',
-                price: 599999,
-                category: 'console',
-                rating: 5,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QUzUgQ29uc29sZTwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwRkYwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K'
-            },
-            {
-                id: 3,
-                name: 'God of War',
-                price: 45999,
-                category: 'games',
-                rating: 5,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb2Qgb2YgV2FyPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjRkYwMDAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo='
-            },
-            {
-                id: 4,
-                name: 'Xbox Series X',
-                price: 549999,
-                category: 'console',
-                rating: 4.8,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjOUQwMEZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5YYm94IFNlcmllcyBYPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjOUQwMEZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo='
-            },
-            {
-                id: 5,
-                name: 'DualSense Controller',
-                price: 69999,
-                category: 'accessories',
-                rating: 4.7,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjRkZENzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EdWFsU2Vuc2U8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiNGRkQ3MDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg=='
-            },
-            {
-                id: 6,
-                name: 'The Last of Us Part II',
-                price: 39999,
-                category: 'games',
-                rating: 4.9,
-                image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE0IiBmaWxsPSIjRkYwMDQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UAEFTVG9mVXMgMjwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZGMDAwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K'
-            }
-        ];
-        
         this.loadCatalogProducts();
-        this.initCatalogFilters();
+        this.initFilters();
     }
 
-    loadCatalogProducts(filter = 'all') {
+    loadCatalogProducts() {
         const catalogGrid = document.getElementById('catalogGrid');
         if (!catalogGrid) return;
-        
-        const filteredProducts = filter === 'all' 
-            ? this.products 
-            : this.products.filter(product => product.category === filter);
-        
-        catalogGrid.innerHTML = '';
-        
-        filteredProducts.forEach((product, index) => {
-            const productCard = this.createProductCard(product, index);
-            catalogGrid.appendChild(productCard);
+
+        // Load first 8 products initially
+        this.renderProducts(this.catalogo.slice(0, 8));
+
+        // Load more button functionality
+        const loadMoreBtn = document.querySelector('.load-more-btn');
+        let currentIndex = 8;
+
+        loadMoreBtn?.addEventListener('click', () => {
+            const nextProducts = this.catalogo.slice(currentIndex, currentIndex + 4);
+            this.renderProducts(nextProducts, true);
+            currentIndex += 4;
+
+            if (currentIndex >= this.catalogo.length) {
+                loadMoreBtn.style.display = 'none';
+            }
+            this.playClickSound();
         });
     }
 
-    createProductCard(product, index) {
+    renderProducts(products, append = false) {
+        const catalogGrid = document.getElementById('catalogGrid');
+        if (!catalogGrid) return;
+
+        if (!append) {
+            catalogGrid.innerHTML = '';
+        }
+
+        products.forEach(product => {
+            const productCard = this.createProductCard(product);
+            catalogGrid.appendChild(productCard);
+        });
+
+        // Re-initialize add to cart buttons
+        this.initAddToCartButtons();
+    }
+
+    createProductCard(product) {
         const card = document.createElement('div');
-        card.className = 'product-card';
-        card.style.animationDelay = (index * 0.1) + 's';
-        
+        card.className = 'featured-card';
         card.innerHTML = `
             <div class="card-3d">
                 <div class="card-front">
-                    <img src="${product.image}" alt="${product.name}">
+                    <img src="data:image/svg+xml;base64,${this.generateProductSVG(product)}" alt="${product.name}">
                     <div class="card-overlay">
                         <h3>${product.name}</h3>
                         <div class="card-rating">
-                            ${this.createStarRating(product.rating)}
+                            ${this.generateStarRating(product.rating)}
                         </div>
+                        <span class="availability ${this.getAvailabilityClass(product.availability)}">${product.availability}</span>
                     </div>
                 </div>
                 <div class="card-back">
                     <div class="card-info">
                         <h3>${product.name}</h3>
-                        <p class="price">${this.formatPrice(product.price)} Kz</p>
-                        <button class="add-to-cart-btn" data-product-id="${product.id}">
+                        <p class="price">
+                            ${this.formatPrice(product.price)} Kz
+                            ${product.oldPrice ? `<span class="old-price">${this.formatPrice(product.oldPrice)} Kz</span>` : ''}
+                        </p>
+                        <div class="shipping-info">
+                            <i class="fas fa-truck"></i>
+                            <span>Entrega 24h Luanda</span>
+                        </div>
+                        <button class="add-to-cart-btn" data-product='${JSON.stringify(product)}'>
                             <i class="fas fa-cart-plus"></i>
-                            Adicionar
+                            Adicionar ao Carrinho
                         </button>
                     </div>
                 </div>
             </div>
         `;
-        
-        // Add click event for add to cart
-        const addBtn = card.querySelector('.add-to-cart-btn');
-        addBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.addToCart(product);
-        });
-        
         return card;
     }
 
-    createStarRating(rating) {
-        const fullStars = Math.floor(rating);
-        const hasHalfStar = rating % 1 !== 0;
-        let starsHTML = '';
+    generateProductSVG(product) {
+        const colors = {
+            console: '#00CFFF',
+            games: '#FF0000',
+            accessories: '#00FF00',
+            pc: '#9D00FF'
+        };
         
-        for (let i = 0; i < fullStars; i++) {
-            starsHTML += '<i class="fas fa-star"></i>';
-        }
-        
-        if (hasHalfStar) {
-            starsHTML += '<i class="fas fa-star-half-alt"></i>';
-        }
-        
-        const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
-        for (let i = 0; i < emptyStars; i++) {
-            starsHTML += '<i class="far fa-star"></i>';
-        }
-        
-        return starsHTML;
+        const color = colors[product.category] || '#00CFFF';
+        const svg = `
+            <svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="280" rx="10" fill="url(#gradient0)"/>
+                <text x="100" y="120" font-family="Orbitron" font-size="16" fill="${color}" text-anchor="middle">${product.name}</text>
+                <text x="100" y="140" font-family="Orbitron" font-size="12" fill="${color}" text-anchor="middle">${product.category}</text>
+                <text x="100" y="180" font-family="Orbitron" font-size="10" fill="#FFD700" text-anchor="middle">${product.availability}</text>
+                <defs>
+                    <linearGradient id="gradient0" x1="0" y1="0" x2="200" y2="280" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#1E0236"/>
+                        <stop offset="1" stop-color="${color}"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        `;
+        return btoa(svg);
     }
 
-    initCatalogFilters() {
-        const filterBtns = document.querySelectorAll('.filter-btn');
+    generateStarRating(rating) {
+        let stars = '';
+        for (let i = 1; i <= 5; i++) {
+            if (i <= rating) {
+                stars += '<i class="fas fa-star"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+
+    getAvailabilityClass(availability) {
+        const classes = {
+            'Em Stock': '',
+            'Promoção': 'promo',
+            'Novo!': 'new',
+            'Limitado': 'limited'
+        };
+        return classes[availability] || '';
+    }
+
+    initFilters() {
+        const filterButtons = document.querySelectorAll('.filter-btn');
         
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterBtns.forEach(b => b.classList.remove('active'));
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
                 
-                // Add active class to clicked button
-                btn.classList.add('active');
-                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
                 // Filter products
-                const filter = btn.getAttribute('data-filter');
-                this.loadCatalogProducts(filter);
-                
-                // Add animation effect
-                btn.classList.add('glitch');
-                setTimeout(() => btn.classList.remove('glitch'), 300);
+                let filteredProducts = filter === 'all' 
+                    ? this.catalogo 
+                    : this.catalogo.filter(product => product.category === filter);
+
+                this.renderProducts(filteredProducts);
+                this.playClickSound();
             });
         });
     }
 
-    // Cart System
-    initCart() {
-        const cartBtn = document.getElementById('cartBtn');
-        const cartModal = document.getElementById('cartModal');
-        const closeCart = document.getElementById('closeCart');
-        const checkoutBtn = document.getElementById('checkoutBtn');
+    initAddToCartButtons() {
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
         
-        cartBtn?.addEventListener('click', () => this.openCart());
-        closeCart?.addEventListener('click', () => this.closeCart());
-        checkoutBtn?.addEventListener('click', () => this.checkout());
-        
-        // Close cart when clicking outside
-        cartModal?.addEventListener('click', (e) => {
-            if (e.target === cartModal) {
-                this.closeCart();
-            }
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const productData = JSON.parse(button.getAttribute('data-product'));
+                this.addToCart(productData);
+            });
         });
     }
 
@@ -566,261 +678,283 @@ class GameShopInteractive {
         } else {
             this.cart.push({ ...product, quantity: 1 });
         }
-        
+
         this.updateCartUI();
-        this.updateCartCount();
-        this.addXP(10); // Reward for adding to cart
-        
-        // Animate cart button
+        this.saveCartToStorage();
+        this.showNotification(`${product.name} adicionado ao carrinho!`);
+        this.playClickSound();
+        this.addXP(10);
+
+        // Animate button
+        const button = event.target.closest('.add-to-cart-btn');
+        button.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            button.style.transform = 'scale(1)';
+        }, 150);
+    }
+
+    initCart() {
         const cartBtn = document.getElementById('cartBtn');
-        cartBtn.classList.add('zoom-in');
-        setTimeout(() => cartBtn.classList.remove('zoom-in'), 300);
-        
-        // Show notification
-        this.showNotification(`${product.name} adicionado ao carrinho!`, 'success');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        cartBtn?.addEventListener('click', () => {
+            cartModal.classList.add('active');
+            this.updateCartDisplay();
+            this.playClickSound();
+        });
+
+        closeCart?.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+            this.playClickSound();
+        });
+
+        cartModal?.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+        });
+
+        checkoutBtn?.addEventListener('click', () => {
+            this.processCheckout();
+        });
     }
 
-    removeFromCart(productId) {
-        this.cart = this.cart.filter(item => item.id !== productId);
-        this.updateCartUI();
-        this.updateCartCount();
-    }
-
-    updateCartCount() {
+    updateCartUI() {
         const cartCount = document.getElementById('cartCount');
         const totalItems = this.cart.reduce((sum, item) => sum + item.quantity, 0);
         
         if (cartCount) {
             cartCount.textContent = totalItems;
-            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+            cartCount.style.animation = 'pulse 0.3s ease';
+            setTimeout(() => {
+                cartCount.style.animation = '';
+            }, 300);
         }
     }
 
-    updateCartUI() {
+    updateCartDisplay() {
         const cartItems = document.getElementById('cartItems');
         const cartTotal = document.getElementById('cartTotal');
         const progressFill = document.getElementById('progressFill');
-        
+
         if (!cartItems) return;
-        
+
+        if (this.cart.length === 0) {
+            cartItems.innerHTML = '<p style="text-align: center; color: #888; padding: 20px;">Seu carrinho está vazio</p>';
+            cartTotal.textContent = '0 Kz';
+            progressFill.style.width = '0%';
+            return;
+        }
+
         cartItems.innerHTML = '';
         let total = 0;
+
+        this.cart.forEach((item, index) => {
+            const itemElement = document.createElement('div');
+            itemElement.className = 'cart-item';
+            itemElement.innerHTML = `
+                <div class="item-info">
+                    <h4>${item.name}</h4>
+                    <p>${this.formatPrice(item.price)} Kz</p>
+                </div>
+                <div class="item-quantity">
+                    <button class="qty-btn" onclick="gameShop.updateQuantity(${index}, -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="qty-btn" onclick="gameShop.updateQuantity(${index}, 1)">+</button>
+                </div>
+                <button class="remove-item" onclick="gameShop.removeFromCart(${index})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            cartItems.appendChild(itemElement);
+            total += item.price * item.quantity;
+        });
+
+        cartTotal.textContent = this.formatPrice(total) + ' Kz';
         
-        if (this.cart.length === 0) {
-            cartItems.innerHTML = '<p style="text-align: center; color: var(--electric-blue); padding: 20px;">Seu carrinho está vazio</p>';
-        } else {
-            this.cart.forEach(item => {
-                const itemElement = this.createCartItem(item);
-                cartItems.appendChild(itemElement);
-                total += item.price * item.quantity;
-            });
-        }
-        
-        if (cartTotal) {
-            cartTotal.textContent = this.formatPrice(total) + ' Kz';
-        }
-        
-        // Update progress bar (simulating XP progress to checkout)
-        const progress = Math.min((total / 100000) * 100, 100);
-        if (progressFill) {
-            progressFill.style.width = progress + '%';
-        }
+        // Update progress bar (simulating XP progress)
+        const progress = Math.min((total / 1000000) * 100, 100);
+        progressFill.style.width = progress + '%';
     }
 
-    createCartItem(item) {
-        const itemElement = document.createElement('div');
-        itemElement.className = 'cart-item';
-        itemElement.style.cssText = `
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 15px;
-            background: rgba(0, 207, 255, 0.05);
-            border-radius: 10px;
-            margin-bottom: 10px;
-            border: 1px solid var(--electric-blue);
-        `;
-        
-        itemElement.innerHTML = `
-            <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
-            <div style="flex: 1;">
-                <h4 style="color: var(--neon-green); font-size: 14px; margin: 0 0 5px 0;">${item.name}</h4>
-                <p style="color: var(--electric-blue); margin: 0; font-size: 12px;">Qtd: ${item.quantity}</p>
-                <p style="color: var(--electric-blue); margin: 5px 0 0 0; font-weight: bold;">${this.formatPrice(item.price * item.quantity)} Kz</p>
-            </div>
-            <button onclick="gameShop.removeFromCart(${item.id})" style="background: var(--danger-red); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: none; transition: all 0.3s ease;">
-                <i class="fas fa-trash"></i>
-            </button>
-        `;
-        
-        return itemElement;
-    }
-
-    openCart() {
-        const cartModal = document.getElementById('cartModal');
-        if (cartModal) {
-            cartModal.classList.add('active');
+    updateQuantity(index, change) {
+        if (this.cart[index]) {
+            this.cart[index].quantity += change;
+            if (this.cart[index].quantity <= 0) {
+                this.cart.splice(index, 1);
+            }
             this.updateCartUI();
+            this.updateCartDisplay();
+            this.saveCartToStorage();
+            this.playClickSound();
         }
     }
 
-    closeCart() {
-        const cartModal = document.getElementById('cartModal');
-        if (cartModal) {
-            cartModal.classList.remove('active');
+    removeFromCart(index) {
+        if (this.cart[index]) {
+            const removedItem = this.cart.splice(index, 1)[0];
+            this.updateCartUI();
+            this.updateCartDisplay();
+            this.saveCartToStorage();
+            this.showNotification(`${removedItem.name} removido do carrinho`);
+            this.playClickSound();
         }
     }
 
-    checkout() {
+    processCheckout() {
         if (this.cart.length === 0) {
             this.showNotification('Seu carrinho está vazio!', 'error');
             return;
         }
-        
+
         const total = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const xpGained = Math.floor(total / 1000);
         
-        // Simulate checkout process
-        this.showLoading();
+        // Close cart modal
+        document.getElementById('cartModal').classList.remove('active');
         
-        setTimeout(() => {
-            this.hideLoading();
-            this.cart = [];
-            this.updateCartUI();
-            this.updateCartCount();
-            this.closeCart();
-            
-            // Show success modal with confetti
-            this.showSuccessModal(total);
-            this.addXP(250); // Big XP reward for purchase
-        }, 2000);
+        // Show success modal
+        this.showSuccessModal(xpGained);
+        
+        // Clear cart
+        this.cart = [];
+        this.updateCartUI();
+        this.saveCartToStorage();
+        
+        // Add XP
+        this.addXP(xpGained);
     }
 
-    showSuccessModal(total) {
+    showSuccessModal(xpGained) {
         const successModal = document.getElementById('successModal');
-        if (successModal) {
-            successModal.classList.add('active');
-            this.createConfetti();
-            
-            setTimeout(() => {
-                successModal.classList.remove('active');
-            }, 4000);
+        const xpGainElement = successModal.querySelector('.xp-gain');
+        
+        if (xpGainElement) {
+            xpGainElement.textContent = `+${xpGained} XP`;
         }
+        
+        successModal.classList.add('active');
+        
+        // Create confetti
+        this.createConfetti();
+        
+        // Auto close after 3 seconds
+        setTimeout(() => {
+            successModal.classList.remove('active');
+        }, 3000);
     }
 
     createConfetti() {
         const canvas = document.getElementById('confettiCanvas');
         if (!canvas) return;
-        
+
         const ctx = canvas.getContext('2d');
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        
-        const confetti = [];
-        const colors = ['#00CFFF', '#00FF00', '#9D00FF', '#FFD700', '#FF0040'];
-        
-        for (let i = 0; i < 100; i++) {
-            confetti.push({
-                x: Math.random() * canvas.width,
-                y: -10,
-                vx: (Math.random() - 0.5) * 4,
-                vy: Math.random() * 3 + 2,
+        canvas.width = 400;
+        canvas.height = 400;
+
+        const particles = [];
+        const colors = ['#00CFFF', '#00FF00', '#9D00FF', '#FFD700'];
+
+        // Create confetti particles
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: canvas.width / 2,
+                y: canvas.height / 2,
+                vx: (Math.random() - 0.5) * 10,
+                vy: Math.random() * -10 - 5,
                 color: colors[Math.floor(Math.random() * colors.length)],
-                size: Math.random() * 8 + 4,
-                rotation: Math.random() * 360,
-                rotationSpeed: (Math.random() - 0.5) * 10
+                size: Math.random() * 5 + 2,
+                gravity: 0.3,
+                life: 100
             });
         }
-        
+
         const animateConfetti = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            confetti.forEach((piece, index) => {
-                piece.x += piece.vx;
-                piece.y += piece.vy;
-                piece.rotation += piece.rotationSpeed;
-                
-                ctx.save();
-                ctx.translate(piece.x, piece.y);
-                ctx.rotate(piece.rotation * Math.PI / 180);
-                ctx.fillStyle = piece.color;
-                ctx.fillRect(-piece.size/2, -piece.size/2, piece.size, piece.size);
-                ctx.restore();
-                
-                if (piece.y > canvas.height) {
-                    confetti.splice(index, 1);
+
+            particles.forEach((particle, index) => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                particle.vy += particle.gravity;
+                particle.life--;
+
+                if (particle.life <= 0) {
+                    particles.splice(index, 1);
+                    return;
                 }
+
+                ctx.save();
+                ctx.globalAlpha = particle.life / 100;
+                ctx.fillStyle = particle.color;
+                ctx.fillRect(particle.x, particle.y, particle.size, particle.size);
+                ctx.restore();
             });
-            
-            if (confetti.length > 0) {
+
+            if (particles.length > 0) {
                 requestAnimationFrame(animateConfetti);
             }
         };
-        
+
         animateConfetti();
     }
 
-    // Theme System
     initThemeToggle() {
         const themeToggle = document.getElementById('themeToggle');
         
         themeToggle?.addEventListener('click', () => {
-            this.toggleTheme();
+            this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', this.currentTheme);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = this.currentTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+            
+            this.playClickSound();
+            this.showNotification(`Tema ${this.currentTheme === 'dark' ? 'escuro' : 'claro'} ativado!`);
         });
     }
 
-    toggleTheme() {
-        this.isDarkTheme = !this.isDarkTheme;
-        const body = document.body;
-        const themeIcon = document.querySelector('#themeToggle i');
-        
-        if (this.isDarkTheme) {
-            body.classList.remove('light-theme');
-            themeIcon.className = 'fas fa-moon';
-        } else {
-            body.classList.add('light-theme');
-            themeIcon.className = 'fas fa-sun';
-        }
-        
-        // Animate theme transition
-        body.style.transition = 'all 0.5s ease';
-        setTimeout(() => {
-            body.style.transition = '';
-        }, 500);
-    }
-
-    // Audio System
     initAudioControls() {
         const audioToggle = document.getElementById('audioToggle');
-        const backgroundMusic = document.getElementById('backgroundMusic');
         
         audioToggle?.addEventListener('click', () => {
-            this.toggleAudio();
+            this.audioEnabled = !this.audioEnabled;
+            const icon = audioToggle.querySelector('i');
+            icon.className = this.audioEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+            
+            if (this.audioEnabled) {
+                this.playBackgroundMusic();
+                this.showNotification('Áudio ativado!');
+            } else {
+                this.stopBackgroundMusic();
+                this.showNotification('Áudio desativado');
+            }
         });
-        
-        // Set initial volume
-        if (backgroundMusic) {
-            backgroundMusic.volume = 0.3;
+    }
+
+    playBackgroundMusic() {
+        const music = document.getElementById('backgroundMusic');
+        if (music && this.audioEnabled) {
+            music.volume = 0.1;
+            music.play().catch(() => {
+                // Autoplay was prevented
+            });
         }
     }
 
-    toggleAudio() {
-        this.isAudioEnabled = !this.isAudioEnabled;
-        const audioIcon = document.querySelector('#audioToggle i');
-        const backgroundMusic = document.getElementById('backgroundMusic');
-        
-        if (this.isAudioEnabled) {
-            audioIcon.className = 'fas fa-volume-up';
-            backgroundMusic?.play();
-        } else {
-            audioIcon.className = 'fas fa-volume-mute';
-            backgroundMusic?.pause();
+    stopBackgroundMusic() {
+        const music = document.getElementById('backgroundMusic');
+        if (music) {
+            music.pause();
+            music.currentTime = 0;
         }
     }
 
     playClickSound() {
-        if (!this.isAudioEnabled) return;
+        if (!this.audioEnabled) return;
         
-        // Create click sound effect
+        // Create a simple click sound using Web Audio API
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
@@ -829,8 +963,6 @@ class GameShopInteractive {
         gainNode.connect(audioContext.destination);
         
         oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
-        oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
-        
         gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
         gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
         
@@ -838,83 +970,35 @@ class GameShopInteractive {
         oscillator.stop(audioContext.currentTime + 0.1);
     }
 
-    // Contact Canvas Animation
-    initContactCanvas() {
-        const canvas = document.getElementById('contactCanvas');
-        if (!canvas) return;
-        
-        const ctx = canvas.getContext('2d');
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        
-        // Create floating particles
-        for (let i = 0; i < 50; i++) {
-            this.contactParticles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                size: Math.random() * 3 + 1,
-                opacity: Math.random() * 0.5 + 0.3,
-                color: Math.random() > 0.5 ? '#00CFFF' : '#00FF00'
-            });
-        }
-        
-        this.animateContactCanvas(ctx, canvas);
-    }
-
-    animateContactCanvas(ctx, canvas) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        this.contactParticles.forEach(particle => {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            
-            // Bounce off edges
-            if (particle.x <= 0 || particle.x >= canvas.width) particle.vx *= -1;
-            if (particle.y <= 0 || particle.y >= canvas.height) particle.vy *= -1;
-            
-            // Draw particle
-            ctx.globalAlpha = particle.opacity;
-            ctx.fillStyle = particle.color;
-            ctx.beginPath();
-            ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-            ctx.fill();
-        });
-        
-        requestAnimationFrame(() => this.animateContactCanvas(ctx, canvas));
-    }
-
-    // Timeline Animation
     initTimeline() {
         const timelineItems = document.querySelectorAll('.timeline-item');
         
-        const observer = new IntersectionObserver((entries) => {
+        const timelineObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('revealed');
                 }
             });
         }, { threshold: 0.3 });
-        
-        timelineItems.forEach(item => observer.observe(item));
+
+        timelineItems.forEach(item => {
+            timelineObserver.observe(item);
+        });
     }
 
-    // Team Cards
     initTeamCards() {
         const teamCards = document.querySelectorAll('.team-card');
         
         teamCards.forEach(card => {
             card.addEventListener('mouseenter', () => {
-                // Add hover sound effect if audio enabled
-                if (this.isAudioEnabled) {
-                    this.playHoverSound();
-                }
+                this.playHoverSound();
             });
         });
     }
 
     playHoverSound() {
+        if (!this.audioEnabled) return;
+        
         const audioContext = new (window.AudioContext || window.webkitAudioContext)();
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
@@ -924,318 +1008,343 @@ class GameShopInteractive {
         
         oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
         gainNode.gain.setValueAtTime(0.05, audioContext.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.05);
         
         oscillator.start(audioContext.currentTime);
-        oscillator.stop(audioContext.currentTime + 0.2);
+        oscillator.stop(audioContext.currentTime + 0.05);
     }
 
-    // Parallax Effects
-    initParallax() {
-        const floatingElements = document.querySelectorAll('.floating-console');
+    initContactForm() {
+        const contactForm = document.getElementById('contactForm');
         
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const rate = scrolled * -0.5;
+        contactForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
             
-            floatingElements.forEach((element, index) => {
-                const speed = (index + 1) * 0.3;
-                element.style.transform = `translateY(${rate * speed}px) rotate(${scrolled * 0.02}deg)`;
+            // Simple form validation
+            const formData = new FormData(contactForm);
+            const data = Object.fromEntries(formData);
+            
+            // Simulate form submission
+            this.showNotification('Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+            contactForm.reset();
+            this.addXP(50);
+            this.playClickSound();
+        });
+
+        // Form field animations
+        const formGroups = contactForm?.querySelectorAll('.form-group');
+        formGroups?.forEach(group => {
+            const input = group.querySelector('input, textarea, select');
+            const label = group.querySelector('label');
+            
+            input?.addEventListener('focus', () => {
+                group.classList.add('focused');
+            });
+            
+            input?.addEventListener('blur', () => {
+                if (!input.value) {
+                    group.classList.remove('focused');
+                }
             });
         });
     }
 
-    updateParallax(e) {
-        const floatingElements = document.querySelectorAll('.floating-console');
-        const mouseX = (e.clientX / window.innerWidth) - 0.5;
-        const mouseY = (e.clientY / window.innerHeight) - 0.5;
+    initParallax() {
+        const floatingConsoles = document.querySelectorAll('.floating-console');
         
-        floatingElements.forEach((element, index) => {
-            const speed = (index + 1) * 20;
-            const x = mouseX * speed;
-            const y = mouseY * speed;
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
             
-            element.style.transform += ` translate(${x}px, ${y}px)`;
+            floatingConsoles.forEach((console, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed * 20;
+                const y = (mouseY - 0.5) * speed * 20;
+                
+                console.style.transform = `translate(${x}px, ${y}px) rotateX(${y * 0.5}deg) rotateY(${x * 0.5}deg)`;
+            });
         });
     }
 
-    // Loading Screen
     initLoadingScreen() {
         const loadingScreen = document.getElementById('loadingScreen');
         
+        // Simulate loading time
         setTimeout(() => {
-            if (loadingScreen) {
-                loadingScreen.classList.add('fade-out');
-                setTimeout(() => {
-                    loadingScreen.style.display = 'none';
-                }, 1000);
+            loadingScreen?.classList.add('hidden');
+            
+            // Start background music after loading
+            if (this.audioEnabled) {
+                setTimeout(() => this.playBackgroundMusic(), 1000);
             }
-        }, 3000);
+        }, 2000);
     }
 
-    showLoading() {
-        const loadingScreen = document.getElementById('loadingScreen');
-        if (loadingScreen) {
-            loadingScreen.style.display = 'flex';
-            loadingScreen.classList.remove('fade-out');
-        }
-    }
-
-    hideLoading() {
-        const loadingScreen = document.getElementById('loadingScreen');
-        if (loadingScreen) {
-            loadingScreen.classList.add('fade-out');
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 1000);
-        }
-    }
-
-    // Gamepad Support
     initGamepadSupport() {
         window.addEventListener('gamepadconnected', (e) => {
-            this.showNotification('Controle conectado! Use as setas para navegar.', 'success');
             this.gamepadConnected = true;
-            this.gamepadIndex = e.gamepad.index;
+            this.showNotification('🎮 Gamepad conectado!');
+            console.log('Gamepad connected:', e.gamepad);
         });
-        
-        window.addEventListener('gamepaddisconnected', () => {
-            this.showNotification('Controle desconectado.', 'info');
-            this.gamepadConnected = false;
-        });
-    }
 
-    // Easter Eggs
-    initEasterEggs() {
-        this.konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // Up Up Down Down Left Right Left Right B A
-        this.konamiIndex = 0;
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.keyCode === this.konamiCode[this.konamiIndex]) {
-                this.konamiIndex++;
+        // Gamepad polling
+        const pollGamepad = () => {
+            if (this.gamepadConnected) {
+                const gamepads = navigator.getGamepads();
+                const gamepad = gamepads[0];
                 
-                if (this.konamiIndex === this.konamiCode.length) {
-                    this.activateKonamiCode();
-                    this.konamiIndex = 0;
+                if (gamepad) {
+                    // Handle gamepad input
+                    if (gamepad.buttons[0].pressed) { // A button
+                        // Simulate click on focused element
+                        const focusedElement = document.activeElement;
+                        if (focusedElement && focusedElement.click) {
+                            focusedElement.click();
+                        }
+                    }
                 }
-            } else {
-                this.konamiIndex = 0;
+            }
+            requestAnimationFrame(pollGamepad);
+        };
+        
+        pollGamepad();
+    }
+
+    initEasterEggs() {
+        // Konami Code
+        document.addEventListener('keydown', (e) => {
+            this.konamiCode.push(e.code);
+            if (this.konamiCode.length > this.konamiSequence.length) {
+                this.konamiCode.shift();
+            }
+            
+            if (this.konamiCode.join(',') === this.konamiSequence.join(',')) {
+                this.activateKonamiMode();
             }
         });
-        
+
         // Secret click combo
-        this.clickCount = 0;
         document.addEventListener('click', () => {
-            this.clickCount++;
-            
-            if (this.clickCount === 10) {
+            this.secretClicks++;
+            if (this.secretClicks >= 10) {
                 this.activateSecretMode();
-                this.clickCount = 0;
+                this.secretClicks = 0;
             }
             
+            // Reset counter after 2 seconds
             setTimeout(() => {
-                this.clickCount = 0;
-            }, 5000);
+                this.secretClicks = 0;
+            }, 2000);
         });
     }
 
-    activateKonamiCode() {
-        this.showNotification('🎮 Código Konami ativado! Desconto especial desbloqueado!', 'success');
-        this.addXP(500);
+    activateKonamiMode() {
+        this.showNotification('🎮 CÓDIGO KONAMI ATIVADO! Desconto especial desbloqueado!');
+        document.body.style.filter = 'hue-rotate(180deg) brightness(1.2)';
         
         // Add special effects
-        document.body.style.filter = 'hue-rotate(180deg)';
+        this.addSpecialEffects();
+        
+        // Reset after 10 seconds
         setTimeout(() => {
             document.body.style.filter = '';
-        }, 3000);
+            this.showNotification('Modo especial desativado');
+        }, 10000);
     }
 
     activateSecretMode() {
-        this.showNotification('🌟 Modo secreto ativado! XP duplicado por 1 minuto!', 'success');
+        if (this.secretModeActive) return;
         
         this.secretModeActive = true;
+        this.showNotification('🔥 MODO SECRETO! XP duplicado por 1 minuto!');
+        
+        // Double XP for 1 minute
         setTimeout(() => {
             this.secretModeActive = false;
-            this.showNotification('Modo secreto expirado.', 'info');
+            this.showNotification('Modo secreto expirado');
         }, 60000);
     }
 
-    // Keyboard Navigation
-    handleKeyDown(e) {
-        // Navigation with arrow keys
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            this.navigateWithKeyboard(e.key === 'ArrowDown' ? 'down' : 'up');
-        }
+    addSpecialEffects() {
+        // Add glitch effect to random elements
+        const elements = document.querySelectorAll('h1, h2, h3, .section-title');
+        elements.forEach(el => {
+            el.style.animation = 'glitch 0.3s infinite';
+        });
         
-        // Enter to activate
-        if (e.key === 'Enter') {
-            const focusedElement = document.activeElement;
-            if (focusedElement && focusedElement.click) {
-                focusedElement.click();
-            }
-        }
-        
-        // Escape to close modals
-        if (e.key === 'Escape') {
-            this.closeAllModals();
-        }
-    }
-
-    navigateWithKeyboard(direction) {
-        const focusableElements = document.querySelectorAll('button, a, input, textarea, .nav-link, .filter-btn, .add-to-cart-btn');
-        const currentIndex = Array.from(focusableElements).indexOf(document.activeElement);
-        
-        let nextIndex;
-        if (direction === 'down') {
-            nextIndex = (currentIndex + 1) % focusableElements.length;
-        } else {
-            nextIndex = currentIndex === 0 ? focusableElements.length - 1 : currentIndex - 1;
-        }
-        
-        focusableElements[nextIndex]?.focus();
-    }
-
-    closeAllModals() {
-        const modals = document.querySelectorAll('.cart-modal, .success-modal');
-        modals.forEach(modal => modal.classList.remove('active'));
-    }
-
-    // Utility Functions
-    formatPrice(price) {
-        return price.toLocaleString('pt-AO');
+        setTimeout(() => {
+            elements.forEach(el => {
+                el.style.animation = '';
+            });
+        }, 5000);
     }
 
     addXP(amount) {
         const multiplier = this.secretModeActive ? 2 : 1;
         this.userXP += amount * multiplier;
+        this.updateUserXP();
         
+        // Show XP gain animation
+        this.showXPGain(amount * multiplier);
+    }
+
+    updateUserXP() {
         const xpElement = document.getElementById('userXP');
         if (xpElement) {
-            xpElement.textContent = this.userXP + ' XP';
-            xpElement.classList.add('xp-gain');
-            setTimeout(() => xpElement.classList.remove('xp-gain'), 1000);
+            xpElement.textContent = `${this.userXP} XP`;
         }
     }
 
-    showNotification(message, type = 'info') {
-        const notification = document.createElement('div');
-        notification.className = `notification ${type}`;
-        notification.style.cssText = `
-            position: fixed;
-            top: 100px;
-            right: 20px;
-            background: var(--primary-dark);
-            border: 2px solid var(--electric-blue);
-            border-radius: 10px;
-            padding: 15px 20px;
-            color: var(--electric-blue);
-            font-family: var(--font-primary);
-            z-index: 10001;
-            max-width: 300px;
-            animation: slideInRight 0.5s ease;
+    showXPGain(amount) {
+        const xpElement = document.getElementById('userXP');
+        if (!xpElement) return;
+        
+        const gainElement = document.createElement('div');
+        gainElement.textContent = `+${amount} XP`;
+        gainElement.style.cssText = `
+            position: absolute;
+            top: -20px;
+            right: 0;
+            color: #FFD700;
+            font-family: 'Press Start 2P';
+            font-size: 12px;
+            animation: slideUp 2s ease forwards;
+            pointer-events: none;
+            z-index: 1000;
         `;
         
-        if (type === 'success') {
-            notification.style.borderColor = 'var(--neon-green)';
-            notification.style.color = 'var(--neon-green)';
-        } else if (type === 'error') {
-            notification.style.borderColor = 'var(--danger-red)';
-            notification.style.color = 'var(--danger-red)';
-        }
-        
-        notification.textContent = message;
-        document.body.appendChild(notification);
+        xpElement.style.position = 'relative';
+        xpElement.appendChild(gainElement);
         
         setTimeout(() => {
-            notification.style.animation = 'slideOutRight 0.5s ease forwards';
+            gainElement.remove();
+        }, 2000);
+    }
+
+    showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        // Show notification
+        setTimeout(() => {
+            notification.classList.add('show');
+        }, 100);
+        
+        // Hide notification
+        setTimeout(() => {
+            notification.classList.remove('show');
             setTimeout(() => {
-                document.body.removeChild(notification);
-            }, 500);
+                notification.remove();
+            }, 300);
         }, 3000);
     }
 
-    handleLoad() {
-        // Initialize any load-dependent features
-        this.resizeParticleCanvas();
+    saveCartToStorage() {
+        localStorage.setItem('gameshop_cart', JSON.stringify(this.cart));
     }
 
-    handleScroll() {
-        // Handle scroll-dependent animations
-        const scrolled = window.pageYOffset;
-        
-        // Update navigation style
-        const navbar = document.querySelector('.navbar');
-        if (navbar) {
-            if (scrolled > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+    loadCartFromStorage() {
+        const savedCart = localStorage.getItem('gameshop_cart');
+        if (savedCart) {
+            this.cart = JSON.parse(savedCart);
+            this.updateCartUI();
         }
+    }
+
+    formatPrice(price) {
+        return price.toLocaleString('pt-AO');
+    }
+
+    resizeCanvas(canvas) {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
     }
 
     handleResize() {
-        this.resizeParticleCanvas();
-        
-        // Resize contact canvas
+        const particleCanvas = document.getElementById('particleCanvas');
         const contactCanvas = document.getElementById('contactCanvas');
-        if (contactCanvas) {
-            contactCanvas.width = contactCanvas.offsetWidth;
-            contactCanvas.height = contactCanvas.offsetHeight;
+        
+        if (particleCanvas) this.resizeCanvas(particleCanvas);
+        if (contactCanvas) this.resizeCanvas(contactCanvas);
+    }
+
+    handleScroll() {
+        // Add scroll-based animations
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+        
+        // Parallax effect for hero elements
+        const heroElements = document.querySelectorAll('.floating-console');
+        heroElements.forEach((element, index) => {
+            const speed = (index + 1) * 0.2;
+            element.style.transform += ` translateY(${rate * speed}px)`;
+        });
+    }
+
+    handleMouseMove(e) {
+        // Mouse move effects handled in other methods
+    }
+
+    handleClick(e) {
+        // Create ripple effect
+        const ripple = document.createElement('div');
+        ripple.className = 'ripple';
+        
+        const rect = e.target.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        
+        e.target.appendChild(ripple);
+        
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    }
+
+    handleKeyDown(e) {
+        // Keyboard navigation
+        if (e.key === 'Escape') {
+            // Close any open modals
+            document.querySelectorAll('.cart-modal, .success-modal').forEach(modal => {
+                modal.classList.remove('active');
+            });
         }
+    }
+
+    handleGamepadConnect(e) {
+        this.gamepadConnected = true;
+        this.showNotification('🎮 Gamepad conectado!');
     }
 }
 
-// CSS Animations (added via JavaScript)
+// CSS Animations injection
 const style = document.createElement('style');
 style.textContent = `
-    @keyframes slideInRight {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
+    @keyframes slideUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-30px); opacity: 0; }
     }
-    
-    @keyframes slideOutRight {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(100%); opacity: 0; }
-    }
-    
-    @keyframes slideInFromLeft {
-        from { transform: translateX(-100px); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-    }
-    
-    @keyframes slideInFromRight {
-        from { transform: translateX(100px); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-    }
-    
-    @keyframes rippleExpand {
-        from { transform: scale(1); opacity: 1; }
-        to { transform: scale(2); opacity: 0; }
-    }
-    
-    .notification {
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(10px);
-    }
-    
-    .xp-gain {
-        animation: xpPulse 1s ease !important;
-    }
-    
-    @keyframes xpPulse {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.2); }
+
+    @keyframes glitch {
+        0%, 100% { transform: translate(0); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(-2px, -2px); }
+        60% { transform: translate(2px, 2px); }
+        80% { transform: translate(2px, -2px); }
     }
 `;
 document.head.appendChild(style);
 
-// Initialize the GameShop Interactive System
-let gameShop;
-document.addEventListener('DOMContentLoaded', () => {
-    gameShop = new GameShopInteractive();
-});
+// Initialize the GameShop experience
+const gameShop = new GameShopInteractive();
 
-// Global functions for HTML event handlers
+// Make it globally accessible for inline event handlers
 window.gameShop = gameShop;
