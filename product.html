@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk 2077 - GameShop Angola</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Product Page Specific Styles */
+        .product-hero {
+            min-height: 100vh;
+            padding-top: 100px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2A0845 50%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0, 207, 255, 0.1), rgba(157, 0, 255, 0.1));
+            border-radius: 20px;
+            border: 2px solid var(--electric-blue);
+            overflow: hidden;
+            position: relative;
+            cursor: none;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover {
+            transform: scale(1.02);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .zoom-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: var(--electric-blue);
+            font-size: 24px;
+        }
+
+        .main-image:hover .zoom-overlay {
+            opacity: 1;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            border: 2px solid var(--electric-blue);
+            overflow: hidden;
+            cursor: none;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        .thumbnail.active {
+            opacity: 1;
+            border-color: var(--neon-green);
+            transform: scale(1.1);
+        }
+
+        .thumbnail:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            position: relative;
+        }
+
+        .product-title {
+            font-family: var(--font-pixel);
+            font-size: clamp(24px, 4vw, 36px);
+            color: var(--electric-blue);
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--electric-blue);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 5px;
+            color: var(--warning-yellow);
+        }
+
+        .rating-text {
+            color: var(--electric-blue);
+            font-size: 14px;
+        }
+
+        .product-price {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--neon-green);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .price-old {
+            font-size: 24px;
+            color: var(--electric-blue);
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin-left: 20px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 207, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--electric-blue);
+        }
+
+        .quantity-btn {
+            background: transparent;
+            border: none;
+            color: var(--electric-blue);
+            font-size: 20px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: none;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--electric-blue);
+            color: var(--primary-dark);
+        }
+
+        .quantity-input {
+            background: transparent;
+            border: none;
+            color: var(--electric-blue);
+            font-family: var(--font-pixel);
+            font-size: 16px;
+            width: 50px;
+            text-align: center;
+            outline: none;
+        }
+
+        .add-to-cart-large {
+            background: linear-gradient(45deg, var(--neon-green), var(--electric-blue));
+            border: none;
+            color: var(--primary-dark);
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .add-to-cart-large:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.4);
+        }
+
+        .product-tabs {
+            margin-top: 60px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--electric-blue);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--electric-blue);
+            padding: 15px 30px;
+            cursor: none;
+            transition: all 0.3s ease;
+            font-family: var(--font-primary);
+            font-weight: 600;
+            flex: 1;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            background: var(--electric-blue);
+            color: var(--primary-dark);
+        }
+
+        .tab-btn:hover {
+            background: rgba(0, 207, 255, 0.2);
+        }
+
+        .tab-content {
+            background: rgba(0, 207, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--electric-blue);
+            min-height: 200px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h3 {
+            color: var(--neon-green);
+            font-family: var(--font-pixel);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .tab-panel p {
+            color: var(--electric-blue);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .specs-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .spec-item {
+            background: rgba(0, 207, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--neon-green);
+        }
+
+        .spec-label {
+            color: var(--neon-green);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            color: var(--electric-blue);
+            font-size: 16px;
+        }
+
+        .reviews {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-item {
+            background: rgba(0, 207, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--electric-blue);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            color: var(--neon-green);
+            font-weight: 600;
+        }
+
+        .review-rating {
+            color: var(--warning-yellow);
+        }
+
+        .review-text {
+            color: var(--electric-blue);
+            line-height: 1.6;
+        }
+
+        .related-products {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2A0845 0%, var(--primary-dark) 50%, #2A0845 100%);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-actions {
+                flex-direction: column;
+            }
+
+            .tab-buttons {
+                flex-direction: column;
+            }
+
+            .specs-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button id="audioToggle" class="audio-btn">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDApIi8+CjxwYXRoIGQ9Ik0xMiA4SDI4VjEySDI0VjE2SDI4VjI0SDI0VjI4SDI4VjMySDEyVjI4SDE2VjI0SDEyVjE2SDE2VjEySDEyVjhaIiBmaWxsPSIjMDBDRkZGIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MCIgeDE9IjAiIHkxPSIwIiB4Mj0iNDAiIHkyPSI0MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="GameShop">
+                <span class="logo-text">GameShop Angola</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#catalog" class="nav-link">Catálogo</a></li>
+                <li><a href="index.html#about" class="nav-link">Sobre</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contato</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="user-xp">
+                    <i class="fas fa-star"></i>
+                    <span id="userXP">1247 XP</span>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Hero -->
+    <section class="product-hero">
+        <div class="product-container">
+            <div class="product-gallery">
+                <div class="main-image" id="mainImage">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDUwMCA1MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIyNTAiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjMyIiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q3liZXJwdW5rIDIwNzc8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBDRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Cyberpunk 2077" id="mainImg">
+                    <div class="zoom-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="thumbnails">
+                    <div class="thumbnail active" data-image="0">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzAwQ0ZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q292ZXI8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBDRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Cover">
+                    </div>
+                    <div class="thumbnail" data-image="1">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzAwRkYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDE8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMwMEZGMDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Screenshot 1">
+                    </div>
+                    <div class="thumbnail" data-image="2">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iI0ZGMDAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDI8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiNGRjAwMDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Screenshot 2">
+                    </div>
+                    <div class="thumbnail" data-image="3">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzlEMDBGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDM8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiM5RDAwRkYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="Screenshot 3">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-info">
+                <h1 class="product-title">Cyberpunk 2077</h1>
+                
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="rating-text">4.5/5 (2,341 avaliações)</span>
+                </div>
+                
+                <div class="product-price">
+                    59.999 Kz
+                    <span class="price-old">79.999 Kz</span>
+                </div>
+                
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" id="decreaseQty">-</button>
+                        <input type="number" class="quantity-input" id="quantity" value="1" min="1" max="10">
+                        <button class="quantity-btn" id="increaseQty">+</button>
+                    </div>
+                    
+                    <button class="add-to-cart-large" id="addToCartLarge">
+                        <i class="fas fa-cart-plus"></i>
+                        Adicionar ao Carrinho
+                    </button>
+                </div>
+                
+                <div class="product-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="description">Descrição</button>
+                        <button class="tab-btn" data-tab="specs">Especificações</button>
+                        <button class="tab-btn" data-tab="reviews">Avaliações</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div class="tab-panel active" id="description">
+                            <h3>Sobre o Jogo</h3>
+                            <p>Cyberpunk 2077 é um RPG de ação e aventura em mundo aberto que se passa em Night City, uma megalópole obcecada por poder, glamour e modificações corporais.</p>
+                            <p>Você joga como V, um mercenário fora da lei em busca de um implante único que é a chave para a imortalidade. Você pode customizar o cyberware, conjunto de habilidades e estilo de jogo do seu personagem, e explorar uma vasta cidade onde as escolhas que você faz moldam a história e o mundo ao seu redor.</p>
+                            <p>Torne-se um cyberpunk, um mercenário urbano equipado com melhoramentos cibernéticos e construa sua lenda nas ruas de Night City.</p>
+                        </div>
+                        
+                        <div class="tab-panel" id="specs">
+                            <h3>Requisitos do Sistema</h3>
+                            <div class="specs-list">
+                                <div class="spec-item">
+                                    <div class="spec-label">Plataforma</div>
+                                    <div class="spec-value">PC, PlayStation 4/5, Xbox One/Series X|S</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Gênero</div>
+                                    <div class="spec-value">RPG de Ação</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Desenvolvedor</div>
+                                    <div class="spec-value">CD Projekt RED</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Data de Lançamento</div>
+                                    <div class="spec-value">10 de Dezembro, 2020</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Idiomas</div>
+                                    <div class="spec-value">Português, Inglês, Espanhol</div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-label">Classificação</div>
+                                    <div class="spec-value">M - Mature 17+</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-panel" id="reviews">
+                            <h3>Avaliações dos Usuários</h3>
+                            <div class="reviews">
+                                <div class="review-item">
+                                    <div class="review-header">
+                                        <span class="reviewer-name">João Silva</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="review-text">Experiência incrível! O mundo de Night City é impressionante e as possibilidades de personalização são infinitas. Recomendo muito!</p>
+                                </div>
+                                
+                                <div class="review-item">
+                                    <div class="review-header">
+                                        <span class="reviewer-name">Maria Santos</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="review-text">Jogo muito bom, história envolvente e gráficos espetaculares. Algumas melhorias foram feitas desde o lançamento que tornaram a experiência ainda melhor.</p>
+                                </div>
+                                
+                                <div class="review-item">
+                                    <div class="review-header">
+                                        <span class="reviewer-name">Carlos Mendes</span>
+                                        <div class="review-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                    </div>
+                                    <p class="review-text">Um RPG cyberpunk como sempre sonhei. A narrativa é fantástica e Keanu Reeves está perfeito no papel de Johnny Silverhand!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-gamepad"></i>
+                Produtos Relacionados
+            </h2>
+            
+            <div class="related-grid">
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Hb2Qgb2YgV2FyPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjRkYwMDAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="God of War">
+                            <div class="card-overlay">
+                                <h3>God of War</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>God of War</h3>
+                                <p class="price">45.999 Kz</p>
+                                <button class="add-to-cart-btn">
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE0IiBmaWxsPSIjRkYwMDQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5UAEFTVG9mVXMgMjwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZGMDAwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="The Last of Us Part II">
+                            <div class="card-overlay">
+                                <h3>The Last of Us Part II</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>The Last of Us Part II</h3>
+                                <p class="price">39.999 Kz</p>
+                                <button class="add-to-cart-btn">
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjRkZENzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EdWFsU2Vuc2U8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiNGRkQ3MDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="DualSense Controller">
+                            <div class="card-overlay">
+                                <h3>DualSense Controller</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>DualSense Controller</h3>
+                                <p class="price">69.999 Kz</p>
+                                <button class="add-to-cart-btn">
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added -->
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: <span id="cartTotal">0 Kz</span></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <span class="progress-text">XP até o checkout</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <span>Finalizar Compra</span>
+                    <i class="fas fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Compra Realizada!</h3>
+            <p>Parabéns! Você ganhou <span class="xp-gain">+250 XP</span></p>
+            <canvas id="confettiCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Product page specific functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            // Gallery functionality
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImg = document.getElementById('mainImg');
+            const mainImage = document.getElementById('mainImage');
+            
+            const images = [
+                'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDUwMCA1MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIyNTAiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjMyIiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q3liZXJwdW5rIDIwNzc8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBDRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==',
+                'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDUwMCA1MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIyNTAiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+TmlnaHQgQ2l0eSBTY3JlZW48L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMwMEZGMDAiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==',
+                'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDUwMCA1MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIyNTAiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjI0IiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q29tYmF0IFNjZW5lPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjRkYwMDAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=',
+                'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDUwMCA1MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIyNTAiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjIwIiBmaWxsPSIjOUQwMEZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+Q2hhcmFjdGVyIEN1c3RvbTwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iIzlEMDBGRiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K'
+            ];
+            
+            thumbnails.forEach((thumb, index) => {
+                thumb.addEventListener('click', () => {
+                    // Remove active class from all thumbnails
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked thumbnail
+                    thumb.classList.add('active');
+                    
+                    // Change main image
+                    mainImg.src = images[index];
+                    
+                    // Add animation
+                    mainImage.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        mainImage.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+            
+            // Mouse move effect on main image
+            mainImage.addEventListener('mousemove', (e) => {
+                const rect = mainImage.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+                const y = ((e.clientY - rect.top) / rect.height - 0.5) * 20;
+                
+                mainImg.style.transform = `scale(1.1) translate(${-x}px, ${-y}px)`;
+            });
+            
+            mainImage.addEventListener('mouseleave', () => {
+                mainImg.style.transform = 'scale(1) translate(0, 0)';
+            });
+            
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetTab = btn.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and panels
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabPanels.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding panel
+                    btn.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+            
+            // Quantity controls
+            const decreaseBtn = document.getElementById('decreaseQty');
+            const increaseBtn = document.getElementById('increaseQty');
+            const quantityInput = document.getElementById('quantity');
+            
+            decreaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value);
+                if (currentValue < 10) {
+                    quantityInput.value = currentValue + 1;
+                }
+            });
+            
+            // Add to cart functionality
+            const addToCartLarge = document.getElementById('addToCartLarge');
+            if (addToCartLarge && window.gameShop) {
+                addToCartLarge.addEventListener('click', () => {
+                    const quantity = parseInt(quantityInput.value);
+                    const product = {
+                        id: 1,
+                        name: 'Cyberpunk 2077',
+                        price: 59999,
+                        category: 'games',
+                        rating: 4.5,
+                        image: images[0]
+                    };
+                    
+                    for (let i = 0; i < quantity; i++) {
+                        window.gameShop.addToCart(product);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

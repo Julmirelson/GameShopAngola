@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShop Angola - A Sua Loja Gamer Oficial</title>
+    <meta name="description" content="GameShop Angola - Consoles, jogos e acessórios gaming. PlayStation, Xbox, Nintendo e PC Gaming. Entrega em todo o território nacional.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button id="audioToggle" class="audio-btn">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <button id="themeToggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDApIi8+CjxwYXRoIGQ9Ik0xMiA4SDI4VjEySDI0VjE2SDI4VjI0SDI0VjI4SDI4VjMySDEyVjI4SDE2VjI0SDEyVjE2SDE2VjEySDEyVjhaIiBmaWxsPSIjMDBDRkZGIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MCIgeDE9IjAiIHkxPSIwIiB4Mj0iNDAiIHkyPSI0MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="GameShop Angola">
+                <span class="logo-text">GameShop Angola</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Início</a></li>
+                <li><a href="#catalog" class="nav-link">Produtos</a></li>
+                <li><a href="#services" class="nav-link">Serviços</a></li>
+                <li><a href="#about" class="nav-link">Sobre Nós</a></li>
+                <li><a href="#contact" class="nav-link">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="user-xp">
+                    <i class="fas fa-star"></i>
+                    <span id="userXP">1247 XP</span>
+                </div>
+                <div class="location-indicator">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Luanda</span>
+                </div>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg">
+            <canvas id="particleCanvas"></canvas>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-3d-element">
+                <div class="floating-console console-1">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNDUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzAwQ0ZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UFM1PC90ZXh0Pgo8dGV4dCB4PSI1MCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSI4IiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db25zb2xlPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="PlayStation 5">
+                </div>
+                <div class="floating-console console-2">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNDUiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzAwRkYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+WGJveDwvdGV4dD4KPHR4dCB4PSI1MCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJPcmJpdHJvbiIgZm9udC1zaXplPSI4IiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TZXJpZXMgWDwvdGV4dD4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwRkYwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="Xbox Series X">
+                </div>
+            </div>
+            
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span id="typewriter"></span>
+                    <span class="cursor-blink">|</span>
+                </h1>
+                <p class="hero-subtitle">A primeira loja gamer especializada de Angola com entrega nacional</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Produtos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">Províncias</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24h</span>
+                        <span class="stat-label">Entrega Luanda</span>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <button class="cta-button primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior: 'smooth'})">
+                        <span>Explorar Produtos</span>
+                        <i class="fas fa-gamepad"></i>
+                    </button>
+                    <button class="cta-button secondary" onclick="document.querySelector('#services').scrollIntoView({behavior: 'smooth'})">
+                        <span>Nossos Serviços</span>
+                        <i class="fas fa-tools"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="document.querySelector('#featured').scrollIntoView({behavior: 'smooth'})">
+            <div class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <h2 class="section-title reveal-text">
+                <i class="fas fa-fire"></i>
+                Produtos em Destaque
+            </h2>
+            
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QbGF5U3RhdGlvbiA1PC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDBDRkZGIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db25zb2xlPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE4MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMDBGRjAwIiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FbSBFc3RvcXVlPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjMUUwMjM2Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="PlayStation 5">
+                            <div class="card-overlay">
+                                <h3>PlayStation 5</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="availability">Em Stock</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>PlayStation 5</h3>
+                                <p class="price">599.999 Kz</p>
+                                <div class="shipping-info">
+                                    <i class="fas fa-truck"></i>
+                                    <span>Entrega 24h Luanda</span>
+                                </div>
+                                <button class="add-to-cart-btn" data-product='{"id":1,"name":"PlayStation 5","price":599999,"category":"console","image":"ps5.jpg"}'>
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar ao Carrinho
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEzMCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5YYm94IFNlcmllcyBYPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDBGRjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Db25zb2xlPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE4MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjEyIiBmaWxsPSIjRkZENzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qcm9tb8Onw6NvPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjMDBGRjAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="Xbox Series X">
+                            <div class="card-overlay">
+                                <h3>Xbox Series X</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="availability promo">Promoção</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>Xbox Series X</h3>
+                                <p class="price">549.999 Kz <span class="old-price">599.999 Kz</span></p>
+                                <div class="shipping-info">
+                                    <i class="fas fa-truck"></i>
+                                    <span>Entrega 24h Luanda</span>
+                                </div>
+                                <button class="add-to-cart-btn" data-product='{"id":2,"name":"Xbox Series X","price":549999,"category":"console","image":"xbox.jpg"}'>
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar ao Carrinho
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="card-3d">
+                        <div class="card-front">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgdmlld0JveD0iMCAwIDIwMCAyODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjgwIiByeD0iMTAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSIxMDAiIHk9IjEyMCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE2IiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GaWZhIDIzPC90ZXh0Pgo8dGV4dCB4PSIxMDAiIHk9IjE0MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjE0IiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FZGnDp8OjbyBVbHRpbWF0ZTwvdGV4dD4KPHR4dCB4PSIxMDAiIHk9IjE2MCIgZm9udC1mYW1pbHk9Ik9yYml0cm9uIiBmb250LXNpemU9IjEyIiBmaWxsPSIjRkYwMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QUzQgZSBQUzU8L3RleHQ+Cjx0ZXh0IHg9IjEwMCIgeT0iMTgwIiBmb250LWZhbWlseT0iT3JiaXRyb24iIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNGRkQ3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5vdm8hPC90ZXh0Pgo8c3RvcCBzdG9wLWNvbG9yPSIjRkYwMDAwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFFMDIzNiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="FIFA 23">
+                            <div class="card-overlay">
+                                <h3>FIFA 23 Ultimate</h3>
+                                <div class="card-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="availability new">Novo!</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-info">
+                                <h3>FIFA 23 Ultimate</h3>
+                                <p class="price">89.999 Kz</p>
+                                <div class="shipping-info">
+                                    <i class="fas fa-download"></i>
+                                    <span>Download Digital</span>
+                                </div>
+                                <button class="add-to-cart-btn" data-product='{"id":3,"name":"FIFA 23 Ultimate","price":89999,"category":"games","image":"fifa23.jpg"}'>
+                                    <i class="fas fa-cart-plus"></i>
+                                    Adicionar ao Carrinho
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title reveal-text">
+                <i class="fas fa-tools"></i>
+                Nossos Serviços
+            </h2>
+            
+            <div class="services-grid">
+                <div class="service-card reveal-text">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Entrega Nacional</h3>
+                    <p>Entregamos em todas as 18 províncias de Angola. Luanda em 24h, interior 2-5 dias úteis.</p>
+                    <div class="service-features">
+                        <span>✓ Entrega rastreada</span>
+                        <span>✓ Embalagem segura</span>
+                        <span>✓ Frete grátis acima 100.000 Kz</span>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal-text">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Assistência Técnica</h3>
+                    <p>Serviço autorizado para reparação de consoles PlayStation, Xbox e acessórios gaming.</p>
+                    <div class="service-features">
+                        <span>✓ Técnicos certificados</span>
+                        <span>✓ Peças originais</span>
+                        <span>✓ Garantia 6 meses</span>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal-text">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Setup Gaming</h3>
+                    <p>Montagem e configuração completa do seu setup gamer na sua casa ou escritório.</p>
+                    <div class="service-features">
+                        <span>✓ Instalação em casa</span>
+                        <span>✓ Configuração completa</span>
+                        <span>✓ Suporte pós-instalação</span>
+                    </div>
+                </div>
+                
+                <div class="service-card reveal-text">
+                    <div class="service-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Jogos Digitais</h3>
+                    <p>Venda de códigos digitais para PlayStation Store, Xbox Live e Steam com entrega imediata.</p>
+                    <div class="service-features">
+                        <span>✓ Entrega instantânea</span>
+                        <span>✓ Códigos originais</span>
+                        <span>✓ Suporte 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog-section">
+        <div class="container">
+            <h2 class="section-title reveal-text">
+                <i class="fas fa-gamepad"></i>
+                Catálogo de Produtos
+            </h2>
+            
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="console">Consoles</button>
+                <button class="filter-btn" data-filter="games">Jogos</button>
+                <button class="filter-btn" data-filter="accessories">Acessórios</button>
+                <button class="filter-btn" data-filter="pc">PC Gaming</button>
+            </div>
+            
+            <div class="catalog-grid" id="catalogGrid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+            
+            <div class="load-more">
+                <button class="load-more-btn">
+                    <span>Ver Mais Produtos</span>
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title reveal-text">
+                <i class="fas fa-trophy"></i>
+                Sobre a GameShop Angola
+            </h2>
+            
+            <div class="about-intro reveal-text">
+                <p>Somos a primeira loja especializada em gaming de Angola, nascida da paixão pelos videojogos e do compromisso em trazer os melhores produtos gaming para todo o território nacional.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item" data-year="2019">
+                    <div class="timeline-content">
+                        <h3>Fundação</h3>
+                        <p>GameShop Angola nasce em Luanda com a missão de conectar gamers angolanos aos melhores produtos do mundo gaming.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2020">
+                    <div class="timeline-content">
+                        <h3>Expansão Nacional</h3>
+                        <p>Lançamento do serviço de entrega nacional, chegando a todas as 18 províncias de Angola.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2021">
+                    <div class="timeline-content">
+                        <h3>Parcerias Oficiais</h3>
+                        <p>Tornamo-nos distribuidores autorizados PlayStation, Xbox e Nintendo em Angola.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2022">
+                    <div class="timeline-content">
+                        <h3>Centro de Assistência</h3>
+                        <p>Abertura do primeiro centro de assistência técnica gaming especializada do país.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-year="2023">
+                    <div class="timeline-content">
+                        <h3>Inovação Digital</h3>
+                        <p>Lançamento da nova plataforma online com experiência imersiva e tecnologia de ponta.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <h3 class="team-title">Nossa Equipe</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-card-inner">
+                            <div class="team-card-front">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSJ1cmwoI2dyYWRpZW50MCkiLz4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwQ0ZGRiIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="Team Member">
+                            </div>
+                            <div class="team-card-back">
+                                <h4>João Manuel</h4>
+                                <p>CEO & Fundador</p>
+                                <p>"Gamer desde os 8 anos, transformei paixão em negócio"</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-card-inner">
+                            <div class="team-card-front">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSJ1cmwoI2dyYWRpZW50MCkiLz4KPHN0b3Agc3RvcC1jb2xvcj0iIzAwRkYwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="Team Member">
+                            </div>
+                            <div class="team-card-back">
+                                <h4>Maria Santos</h4>
+                                <p>Diretora Comercial</p>
+                                <p>"Conectando gamers aos melhores produtos desde 2019"</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card">
+                        <div class="team-card-inner">
+                            <div class="team-card-front">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjUwIiBmaWxsPSJ1cmwoI2dyYWRpZW50MCkiLz4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZGMDAwMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K" alt="Team Member">
+                            </div>
+                            <div class="team-card-back">
+                                <h4>Carlos Neto</h4>
+                                <p>Técnico Chefe</p>
+                                <p>"15 anos reparando consoles, especialista em hardware"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title reveal-text">
+                <i class="fas fa-headset"></i>
+                Contacte-nos
+            </h2>
+            
+            <div class="contact-content">
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required>
+                            <label for="name">Nome Completo</label>
+                            <span class="form-line"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required>
+                            <label for="email">Email</label>
+                            <span class="form-line"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" required>
+                            <label for="phone">Telefone</label>
+                            <span class="form-line"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select id="subject" name="subject" required>
+                                <option value="">Selecione o assunto</option>
+                                <option value="vendas">Vendas e Produtos</option>
+                                <option value="assistencia">Assistência Técnica</option>
+                                <option value="entrega">Entrega e Envio</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                            <label for="subject">Assunto</label>
+                            <span class="form-line"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea id="message" name="message" required></textarea>
+                            <label for="message">Mensagem</label>
+                            <span class="form-line"></span>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <span>Enviar Mensagem</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Localização</h4>
+                            <p>Rua Amílcar Cabral, 123<br>Maianga, Luanda - Angola</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p>+244 923 456 789<br>+244 943 123 456</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>vendas@gameshopangola.com<br>suporte@gameshopangola.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horário de Funcionamento</h4>
+                            <p>Segunda a Sexta: 8h - 18h<br>Sábado: 8h - 14h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="contactCanvas"></canvas>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>GameShop Angola</h3>
+                    <p>A sua loja gamer oficial com entrega em todo o território nacional.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Produtos</h4>
+                    <ul>
+                        <li><a href="#">PlayStation 5</a></li>
+                        <li><a href="#">Xbox Series X/S</a></li>
+                        <li><a href="#">Nintendo Switch</a></li>
+                        <li><a href="#">PC Gaming</a></li>
+                        <li><a href="#">Acessórios</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul>
+                        <li><a href="#">Entrega Nacional</a></li>
+                        <li><a href="#">Assistência Técnica</a></li>
+                        <li><a href="#">Setup Gaming</a></li>
+                        <li><a href="#">Jogos Digitais</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ajuda</a></li>
+                        <li><a href="#">Garantia</a></li>
+                        <li><a href="#">Rastreamento</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 GameShop Angola. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Troca</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Seu Carrinho</h3>
+                <button class="close-cart" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added -->
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: <span id="cartTotal">0 Kz</span></span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                    <span class="progress-text">XP até finalização</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <span>Finalizar Compra</span>
+                    <i class="fas fa-credit-card"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iMjAiIGZpbGw9InVybCgjZ3JhZGllbnQwKSIvPgo8dGV4dCB4PSI1MCIgeT0iNTUiIGZvbnQtZmFtaWx5PSJQcmVzcyBTdGFydCAyUCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzAwQ0ZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+R1M8L3RleHQ+CjxzdG9wIHN0b3AtY29sb3I9IiMxRTAyMzYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBDRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+Cg==" alt="GameShop Angola">
+            </div>
+            <div class="loading-text">Loading Gaming Experience...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Compra Realizada!</h3>
+            <p>Obrigado pela sua compra! Ganhou <span class="xp-gain">+250 XP</span></p>
+            <canvas id="confettiCanvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmQcBjiR2e/CdScFJHfH8N2QQAoUXrTp66hVFApGn+DyvmQcBjiR2e/CdScFJHfH8N2QQAoUXrTp66hVFApGn+DyvmQcBjN+wt2EjHVGCAdYtWJfAArB" type="audio/wav">
+    </audio>
+</body>
+</html>
